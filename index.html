@@ -41,7 +41,24 @@ function update() {
         unique(b.map(r=>r.service)),
         'All police services');
 
+    
+    const hasSearch = Boolean(
+        q ||
+        $('province').value ||
+        $('service').value ||
+        $('category').value ||
+        $('officer').value
+    );
+
+    if (!hasSearch && !isPreview) {
+        $('results').replaceChildren();
+        $('count').textContent =
+            'Enter an officer name or select a filter to search the register.';
+        return;
+    }
+
     const rows = b.filter(r =>
+
         !$('service').value ||
         r.service === $('service').value);
 
