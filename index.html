@@ -12,10 +12,175 @@ function unique(a){return [...new Set(a.filter(Boolean))].sort((a,b)=>a.localeCo
 function node(tag,text='',cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
 function safeURL(value){try{const u=new URL(value);return u.protocol==='https:'?u.href:null}catch{return null}}
 function incidents(r){return Array.isArray(r.incidents)?r.incidents:[r]}
-function matchesCategory(r){return !$('category').value||incidents(r).some(i=>i.category===$('category').value)}
-function update(){const q=$('name').value.trim().toLowerCase();const b=records.filter(r=>(!q||[r.name,r.reference].some(v=>String(v||'').toLowerCase().includes(q)))&&(!$('province').value||r.province===$('province').value)&&matchesCategory(r));options($('service'),unique(b.map(r=>r.service)),'All police services');const s=b.filter(r=>!$('service').value||r.service===$('service').value);const old=$('officer').value;$('officer').replaceChildren(new Option('All matching officers',''));for(const r of s)$('officer').add(new Option(`${r.name} — ${r.service||''} (${r.reference})`,r.reference));if(s.some(r=>r.reference===old))$('officer').value=old;render(s.filter(r=>!$('officer').value||r.reference===$('officer').value))}
+
+let page = 1;
+const pageSize = 25;
+let searchVersion = 0;
+
+const isPreview = location.pathname.startsWith('/preview/');
+
+function matchesCategory(r) {
+    return !$('category').value ||
+        (r.categories || incidents(r).map(i=>i.category))
+        .includes($('category').value);
+}
+
+function update() {
+    const version = ++searchVersion;
+    const q = $('name').value.trim().toLowerCase();
+
+    const b = records.filter(r =>
+        (!q || [r.name,r.reference].some(v =>
+            String(v||'').toLowerCase().includes(q))) &&
+        (!$('province').value ||
+            r.province === $('province').value) &&
+        matchesCategory(r)
+    );
+
+    options($('service'),
+        unique(b.map(r=>r.service)),
+        'All police services');
+
+    const rows = b.filter(r =>
+        !$('service').value ||
+        r.service === $('service').value);
+
+    const old = $('officer').value;
+
+    const pages = Math.max(1,
+        Math.ceil(rows.length/pageSize));
+
+    page = Math.min(page,pages);
+
+    const visible = rows.slice(
+        (page-1)*pageSize,page*pageSize);
+
+    $('officer').replaceChildren(
+        new Option('Select an officer',''));
+
+    const selected = rows.find(r=>r.reference===old);
+
+    const choices = [...visible];
+
+    if(selected && !choices.some(
+        r=>r.reference===old)) choices.unshift(selected);
+
+    for(const r of choices) {
+        $('officer').add(new Option(
+            `${r.name} — ${r.service||''}`,
+            r.reference));
+    }
+
+    if(selected) {
+        $('officer').value=old;
+        openProfile(selected,version);
+        return;
+    }
+
+    renderSearch(visible,rows.length,pages);
+}
+
+async function openProfile(r,version) {
+    $('results').replaceChildren();
+    $('count').textContent='Loading officer profile…';
+
+    try {
+        let profile=r;
+
+        if(!isPreview) {
+            if(!/^MCL-\d{6,}$/.test(r.reference))
+                throw Error('Invalid reference');
+
+            const response=await fetch(
+                './profiles/'+r.reference+'.json',
+                {cache:'no-cache'});
+
+            if(!response.ok) throw Error();
+
+            profile=await response.json();
+
+            if(profile.reference!==r.reference)
+                throw Error();
+        }
+
+        if(version!==searchVersion) return;
+
+        render([profile]);
+
+        const back=node('button','Back to search results');
+
+        back.onclick=()=>{
+            $('officer').value='';
+            update();
+        };
+
+        $('results').prepend(back);
+
+    } catch {
+        if(version!==searchVersion) return;
+        $('count').textContent=
+            'Profile unavailable. Please try again.';
+    }
+}
+
+function renderSearch(rows,total,pages) {
+    $('results').replaceChildren();
+
+    $('count').textContent=total
+        ? `${total} matching profiles — Page ${page} of ${pages}`
+        : 'No matching published records.';
+
+    for(const r of rows) {
+        const c=node('article','','record');
+
+        c.append(
+            node('h3',r.name),
+            node('p',[
+                r.rank,r.service,r.province,r.reference
+            ].filter(Boolean).join(' · '),'muted'),
+            node('p',
+                `${r.incident_count ?? incidents(r).length} recorded incidents`)
+        );
+
+        const button=node('button','View officer profile');
+
+        button.onclick=()=>{
+            $('officer').value=r.reference;
+            openProfile(r,++searchVersion);
+        };
+
+        c.append(button);
+        $('results').append(c);
+    }
+
+    if(pages>1) {
+        const nav=node('div');
+        nav.style.cssText=
+            'display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0';
+
+        const prev=node('button','Previous');
+        prev.disabled=page===1;
+        prev.onclick=()=>{page--;update()};
+
+        const next=node('button','Next');
+        next.disabled=page===pages;
+        next.onclick=()=>{page++;update()};
+
+        nav.append(prev,node('span',
+            `Page ${page} of ${pages}`),next);
+
+        $('results').append(nav);
+    }
+}
+
 function link(parent,url,label){url=safeURL(url);if(!url)return;const a=node('a',label,'evidence-link');a.href=url;a.target='_blank';a.rel='noopener noreferrer';const p=node('p');p.append(a,node('span',url,'print-url'));parent.append(p)}
 function render(rows){$('results').replaceChildren();$('count').textContent=rows.length?`${rows.length} published officer profile(s)`:'No matching published records.';for(const r of rows){const c=node('article','','record');const h=node('div','','profile-head');const details=node('div');details.append(node('h3',r.name),node('p',[r.rank,r.service,r.province,r.reference].filter(Boolean).join(' · '),'muted'));h.append(details);const btn=node('button','Print / Save PDF');btn.type='button';btn.onclick=()=>{document.body.classList.add('printing');c.classList.add('selected-print');stamp.textContent='Generated: '+new Date().toISOString();window.print()};h.append(btn);const stamp=node('p','','print-only');c.append(node('h2','The McNeil List — Published officer record','print-only'),h,stamp);const a=node('a','Permanent profile link','profile-link');a.href='?officer='+encodeURIComponent(r.reference);c.append(a,node('p','Profile: '+new URL(a.href).href,'print-only'));if(r.updated_at)c.append(node('p','Last updated: '+r.updated_at,'muted'));for(const i of [...incidents(r)].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))){const d=node('section','','incident');d.append(node('h4',i.title||i.category||'Incident'),node('p',[i.date,i.category].filter(Boolean).join(' · '),'muted'),node('p',i.status||'Status not specified'),node('p',i.summary||'','summary'));for(const src of i.sources||[])link(d,src.url,src.label||'Source document');for(const v of i.videos||[]){const url=safeURL(v.url);if(!url)continue;const u=new URL(url);if(u.hostname==='www.youtube-nocookie.com'&&/^\/embed\/[\w-]{11}$/.test(u.pathname)){const f=document.createElement('iframe');f.src=url;f.title=v.title||'Incident video';f.loading='lazy';f.allowFullscreen=true;d.append(f)}else if(/\.(mp4|webm)$/i.test(u.pathname)){const f=document.createElement('video');f.src=url;f.controls=true;f.preload='none';d.append(f)}link(d,url,v.title||'Video evidence')}c.append(d)}c.append(node('p','Independent register. Arrests, charges and allegations are not findings of guilt or misconduct. Consult original sources and current outcomes. Not official McNeil disclosure or legal advice. TheMcNeilList.ca','print-only'));$('results').append(c)}}
 window.addEventListener('afterprint',()=>{document.body.classList.remove('printing');document.querySelectorAll('.selected-print').forEach(e=>e.classList.remove('selected-print'))});
-$('filters').addEventListener('submit',e=>{e.preventDefault();update()});$('filters').addEventListener('input',update);$('filters').addEventListener('reset',()=>setTimeout(update,0));fetch('./records.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{if(!Array.isArray(data))throw Error();records=data;const ref=new URLSearchParams(location.search).get('officer');update();if(ref){if(records.some(r=>r.reference===ref)){$('officer').value=ref;update();$('results').scrollIntoView()}else{$('results').replaceChildren();$('count').textContent='This profile is not currently published.'}}}).catch(()=>{$('count').textContent='Register temporarily unavailable. Please try again later.'});
+$('filters').addEventListener('submit',e=>{e.preventDefault();update()});$('filters').addEventListener('input',e=>{
+        if(e.target.id!=='officer'){
+            page=1;
+            $('officer').value='';
+        }
+        update();
+    });$('filters').addEventListener('reset',()=>setTimeout(update,0));fetch(isPreview?'./records.json':'./search-index.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{if(!Array.isArray(data))throw Error();records=data;const ref=new URLSearchParams(location.search).get('officer');update();if(ref){if(records.some(r=>r.reference===ref)){openProfile(records.find(r=>r.reference===ref),++searchVersion);$('results').scrollIntoView()}else{$('results').replaceChildren();$('count').textContent='This profile is not currently published.'}}}).catch(()=>{$('count').textContent='Register temporarily unavailable. Please try again later.'});
 </script></body></html>
