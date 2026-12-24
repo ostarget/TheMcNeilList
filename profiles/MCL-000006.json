@@ -1,0 +1,19 @@
+{
+  "reference": "MCL-000006",
+  "name": "Paul-Andre SEGUIN",
+  "rank": "PC",
+  "province": "Ontario",
+  "service": "Niagara Regional Police Service",
+  "updated_at": "2026-12-24T23:51:25.956352+00:00",
+  "incidents": [
+    {
+      "date": "2026-12-10",
+      "category": "Criminal charge",
+      "title": "Criminal Charge - Impaired Operation Of A Conveyance",
+      "summary": "Offence: Impaired operation of a conveyance - Criminal Code, s. 320.14. Failure or refusal to comply with an alcohol demand - Criminal Code, s. 320.15. Flight from a peace officer - Criminal Code, s. 320.17. Dangerous operation - Criminal Code, s. 320.13. Proceeding through a red light before green - Ontario Highway Traffic Act, s. 144(18).\r\nNumber of counts: Five\r\nIncident date: Sep 10th, 2026\r\nIncident location: Niagara-On-The-Lake, Ontario\r\nArrest date: Unknown\r\nDate charged: Sep 10th, 2026\r\nInvestigating agency: Niagara Regiona Police Service\r\nBrief circumstances:On September 10, 2026, Niagara Regional Police responded to a suspected impaired-driving incident involving an off-duty officer. Police allege that the driver failed to stop when directed. A police pursuit was subsequently discontinued because of concerns for public safety. The vehicle was later involved in a collision with another vehicle. Constable Seguin was arrested and transported to hospital with serious injuries. He was subsequently released on a Form 10 Undertaking. SIU informed.",
+      "status": "Unknown",
+      "sources": [],
+      "videos": []
+    }
+  ]
+}

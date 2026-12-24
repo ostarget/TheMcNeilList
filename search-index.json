@@ -20,5 +20,16 @@
       "Conviction"
     ],
     "incident_count": 1
+  },
+  {
+    "reference": "MCL-000006",
+    "name": "Paul-Andre SEGUIN",
+    "rank": "PC",
+    "province": "Ontario",
+    "service": "Niagara Regional Police Service",
+    "categories": [
+      "Criminal charge"
+    ],
+    "incident_count": 1
   }
 ]
