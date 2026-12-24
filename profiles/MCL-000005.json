@@ -1,0 +1,19 @@
+{
+  "reference": "MCL-000005",
+  "name": "Ovidiu HAYNES",
+  "rank": "PC",
+  "province": "RCMP (Federal / National)",
+  "service": "Royal Canadian Mounted Police",
+  "updated_at": "2026-12-24T23:28:08.051293+00:00",
+  "incidents": [
+    {
+      "date": "2026-06-25",
+      "category": "Criminal charge",
+      "title": "Criminal Charge - Assault With A Weapon",
+      "summary": "Offence: Assault with a weapon\r\nLegislation: Criminal Code of Canada - Section: 267(a)\r\nNumber of counts: Unknown\r\nIncident date: Unknown - conflicting dates reported\r\nIncident location: Valleyview, Alberta\r\nArrest date: Unknown\r\nDate charged: June 25th, 2026\r\nInvestigating agency: Unknown\r\nBrief circumstances: Criminal charge arising from a reported incident in Valleyview in November 2023.",
+      "status": "Unknown",
+      "sources": [],
+      "videos": []
+    }
+  ]
+}

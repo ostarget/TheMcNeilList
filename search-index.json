@@ -1,5 +1,16 @@
 [
   {
+    "reference": "MCL-000005",
+    "name": "Ovidiu HAYNES",
+    "rank": "PC",
+    "province": "RCMP (Federal / National)",
+    "service": "Royal Canadian Mounted Police",
+    "categories": [
+      "Criminal charge"
+    ],
+    "incident_count": 1
+  },
+  {
     "reference": "MCL-000004",
     "name": "Paul Manning",
     "rank": "PC",
