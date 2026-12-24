@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "reference": "MCL-000004",
+    "name": "Paul Manning",
+    "rank": "PC",
+    "province": "Ontario",
+    "service": "Hamilton Police Service",
+    "categories": [
+      "Conviction"
+    ],
+    "incident_count": 1
+  }
+]

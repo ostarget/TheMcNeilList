@@ -1,0 +1,19 @@
+{
+  "reference": "MCL-000004",
+  "name": "Paul Manning",
+  "rank": "PC",
+  "province": "Ontario",
+  "service": "Hamilton Police Service",
+  "updated_at": "2026-12-24T20:08:49.979970+00:00",
+  "incidents": [
+    {
+      "date": "",
+      "category": "Conviction",
+      "title": "Being a fucking legend!",
+      "summary": "Manning was pushed a little too far, and here's the result.",
+      "status": "Still a legend",
+      "sources": [],
+      "videos": []
+    }
+  ]
+}
