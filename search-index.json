@@ -1,13 +1,1 @@
-[
-  {
-    "reference": "MCL-000002",
-    "name": "system demo",
-    "rank": "Sgt",
-    "province": "Ontario",
-    "service": "OPP",
-    "categories": [
-      "Arrest"
-    ],
-    "incident_count": 2
-  }
-]
+[]
