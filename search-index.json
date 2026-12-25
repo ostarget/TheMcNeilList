@@ -1,5 +1,17 @@
 [
   {
+    "reference": "MCL-000007",
+    "name": "Brian WREN",
+    "rank": "DC",
+    "province": "Ontario",
+    "service": "Hamilton Police Service",
+    "categories": [
+      "Conviction",
+      "Disciplinary finding"
+    ],
+    "incident_count": 2
+  },
+  {
     "reference": "MCL-000005",
     "name": "Ovidiu HAYNES",
     "rank": "PC",

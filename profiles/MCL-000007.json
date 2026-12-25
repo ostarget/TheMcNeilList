@@ -1,0 +1,33 @@
+{
+  "reference": "MCL-000007",
+  "name": "Brian WREN",
+  "rank": "DC",
+  "province": "Ontario",
+  "service": "Hamilton Police Service",
+  "updated_at": "2026-12-25T00:21:50.212854+00:00",
+  "incidents": [
+    {
+      "date": "2024-04-29",
+      "category": "Disciplinary finding",
+      "title": "Discreditable conduct — demotion following criminal conviction",
+      "summary": "Following his criminal conviction for assault, Brian Wren pleaded guilty to discreditable conduct under the Police Services Act.\r\n\r\nHamilton Police Service sought his dismissal. The disciplinary hearing officer instead imposed a temporary demotion.\r\n\r\nOutcome:\r\n\r\nFinding: Guilty of discreditable conduct.\r\n\r\nHearing officer: Superintendent (Retired) Greg Walton.\r\n\r\nPenalty sought: Dismissal.\r\n\r\nPenalty imposed: Demotion from first-class constable to second-class constable for one year.\r\n\r\nEmployment outcome: Retained following disciplinary proceedings.\r\n\r\nCurrent employment status: Unconfirmed.",
+      "status": "Demotion",
+      "sources": [],
+      "videos": []
+    },
+    {
+      "date": "2022-05-26",
+      "category": "Conviction",
+      "title": "Criminal conviction for assault during arrest",
+      "summary": "On May 26, 2022, Brian Wren, then an acting sergeant with Hamilton Police Service, was involved in the arrest of a man in connection with a stolen vehicle investigation.\r\n\r\nVideo evidence documented Wren repeatedly kicking the man in the head and face while other officers restrained him.\r\n\r\nWren subsequently pleaded guilty to assault under section 266 of the Criminal Code of Canada.\r\n\r\nOutcome:\r\n\r\nGuilty finding: February 6, 2023.\r\n\r\nSentencing: June 29, 2023.\r\n\r\nSuspended sentence.\r\n\r\n18 months' probation.\r\n\r\n200 hours of community service.\r\n\r\n",
+      "status": "Suspended sentence",
+      "sources": [],
+      "videos": [
+        {
+          "title": "Video evidence of assault - May 26, 2022",
+          "url": "https://pub-2db249e9226944da90c0e8f17869cbb2.r2.dev/ScreenRecording_12-24-2026%2019-08-11_1.mov"
+        }
+      ]
+    }
+  ]
+}
