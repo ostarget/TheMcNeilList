@@ -12,6 +12,17 @@
     "incident_count": 2
   },
   {
+    "reference": "MCL-000008",
+    "name": "Leandro ARIAS",
+    "rank": "PC",
+    "province": "Ontario",
+    "service": "Ontario Provincial Police",
+    "categories": [
+      "Video incident"
+    ],
+    "incident_count": 1
+  },
+  {
     "reference": "MCL-000005",
     "name": "Ovidiu HAYNES",
     "rank": "PC",

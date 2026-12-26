@@ -1,0 +1,24 @@
+{
+  "reference": "MCL-000008",
+  "name": "Leandro ARIAS",
+  "rank": "PC",
+  "province": "Ontario",
+  "service": "Ontario Provincial Police",
+  "updated_at": "2026-12-26T20:44:55.545220+00:00",
+  "incidents": [
+    {
+      "date": "",
+      "category": "Video incident",
+      "title": "Alleged Fabrication of Grounds for Vehicle Stop",
+      "summary": "Video footage, unknown date, reportedly depicts OPP Constable Leandro ARIAS disclosing the intelligence-related reason for a vehicle stop before subsequently asserting that he could smell marijuana. The sequence raises concerns regarding the potential retrospective fabrication of in investigative grounds, the lawful exercise of powers, and the officer's credibility and reliability as a witness.",
+      "status": "Unknown ",
+      "sources": [
+        {
+          "label": "Video footage of PC Leandro ARIAS OPP",
+          "url": "https://pub-2db249e9226944da90c0e8f17869cbb2.r2.dev/AQP5S6ZWNxge85UYN7tdvTJ2rL8sOQ_azheql0VYovjSkCPRLFd9nxJbMUcbbl0kfNIXMpocTCekLzSnK-089xFDMRiCUxYZYxEiqJMrucNjxw.mov"
+        }
+      ],
+      "videos": []
+    }
+  ]
+}
