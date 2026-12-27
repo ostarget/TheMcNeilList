@@ -12,6 +12,17 @@
     "incident_count": 2
   },
   {
+    "reference": "MCL-000009",
+    "name": "Jason Elias SAMMOUN",
+    "rank": "PC",
+    "province": "RCMP (Federal / National)",
+    "service": "Royal Canadian Mounted Police",
+    "categories": [
+      "Criminal charge"
+    ],
+    "incident_count": 1
+  },
+  {
     "reference": "MCL-000008",
     "name": "Leandro ARIAS",
     "rank": "PC",
