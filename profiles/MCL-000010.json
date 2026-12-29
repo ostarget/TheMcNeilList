@@ -1,0 +1,19 @@
+{
+  "reference": "MCL-000010",
+  "name": "Clay BERREA",
+  "rank": "PC",
+  "province": "Ontario",
+  "service": "Ottawa Police Service",
+  "updated_at": "2026-12-29T14:56:48.434480+00:00",
+  "incidents": [
+    {
+      "date": "2026-12-10",
+      "category": "Arrest",
+      "title": "Criminal Charges - Impaired Operation",
+      "summary": "Offence: Operation While Impaired – Criminal Code s. 320.14(1)(a), Operation While Having a Blood Alcohol Concentration Equal to or Exceeding 80 mg per 100 mL of Blood – Criminal Code s. 320.14(1)(b)\r\nNumber of counts: 2\r\nIncident date: October 10, 2026\r\nIncident location: Unknown\r\nArrest date: Unknown\r\nDate charged: October 16, 2026 (publicly announced; actual charge date unconfirmed)\r\nAdditional charge date: None reported\r\nInvestigating agency: Ottawa Police Service\r\nProsecuting agency: Unconfirmed\r\nFirst scheduled court appearance: Unknown\r\nCourt file number: Unknown\r\nBrief circumstances: Constable Clay Berrea, aged 25, was charged with two impaired driving offences arising from an off-duty incident on October 10, 2026.\r\nDisposition: Unknown. Charges have not been proven in court.\r\nDuty status: Active duty, reassigned to administrative duties and removed from frontline patrol as of October 16, 2026.\r\nInternal investigation: Unknown\r\nDisciplinary outcome: Unknown\r\nCurrent employment status: Active as of October 16, 2026; subsequent status unconfirmed.\r\n\r\nSource note: The original Ottawa Police Service media release incorrectly cites Criminal Code s. 340.14. The correct statutory reference is s. 320.14.",
+      "status": "Unknown",
+      "sources": [],
+      "videos": []
+    }
+  ]
+}

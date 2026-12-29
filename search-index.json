@@ -12,6 +12,17 @@
     "incident_count": 2
   },
   {
+    "reference": "MCL-000010",
+    "name": "Clay BERREA",
+    "rank": "PC",
+    "province": "Ontario",
+    "service": "Ottawa Police Service",
+    "categories": [
+      "Arrest"
+    ],
+    "incident_count": 1
+  },
+  {
     "reference": "MCL-000009",
     "name": "Jason Elias SAMMOUN",
     "rank": "PC",
